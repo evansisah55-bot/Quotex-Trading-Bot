@@ -26,7 +26,7 @@ def main():
 
     logging.info("Initializing TradeExecutor...")
     # If you want to be truly headless on a server, set headless=True
-    executor = TradeExecutor()  # by default uses non-headless in your code
+    executor = TradeExecutor(headless=True)  # by default uses non-headless in your code
     # OR: executor = TradeExecutor(headless=True) if you’ve added that param
 
     logging.info("Initializing TradingStrategy...")
