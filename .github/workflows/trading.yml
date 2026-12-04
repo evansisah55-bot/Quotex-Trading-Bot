@@ -26,4 +26,4 @@ jobs:
           QUOTEX_USERNAME: ${{ secrets.QUOTEX_USERNAME }}
           QUOTEX_PASSWORD: ${{ secrets.QUOTEX_PASSWORD }}
           USE_DEMO: ${{ secrets.USE_DEMO }}
-        run: python bot/main.py
+        run: python -m bot.main
