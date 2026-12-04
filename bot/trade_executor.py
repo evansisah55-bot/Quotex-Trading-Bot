@@ -22,17 +22,22 @@ class TradeExecutor:
         self.login_to_quotex()
 
     def login_to_quotex(self):
-        self.driver.get("https://qxbroker.com/en/sign-in/modal/")
-        time.sleep(2)
+        # 1. Open the standard login page
+        self.driver.get("https://qxbroker.com/en/sign-in/")
+        time.sleep(3)
 
-        email_field = self.driver.find_element(By.NAME, "email")
+        # 2. Set up the explicit wait
+        wait = WebDriverWait(self.driver, 20)
+        
+        # 3. Wait for email field, clear it, and type
+        email_field = wait.until(EC.presence_of_element_located((By.NAME, "email")))
         email_field.clear()
         email_field.send_keys(QUOTEX_USERNAME)
 
-        password_field = self.driver.find_element(By.NAME, "password")
+        # 4. Wait for password field, clear it, and type
+        password_field = wait.until(EC.presence_of_element_located((By.NAME, "password")))
         password_field.clear()
         password_field.send_keys(QUOTEX_PASSWORD)
-
         sign_in_button = self.driver.find_element(
             By.CSS_SELECTOR, "button.button.button--primary.button--spaced[type='submit']"
         )
